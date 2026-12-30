@@ -1,22 +1,34 @@
 package ru.netology.appium;
 
-import org.openqa.selenium.By;
+import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+
+import java.time.Duration;
 
 public class Locator {
 
-    public static final By INPUT =
-            By.id("ru.netology.testing.uiautomator:id/userInput");
+    @AndroidFindBy(id = "ru.netology.testing.uiautomator:id/userInput")
+    public WebElement input;
 
-    public static final By TEXT_CHANGED =
-            By.id("ru.netology.testing.uiautomator:id/textToBeChanged");
+    @AndroidFindBy(id = "ru.netology.testing.uiautomator:id/textToBeChanged")
+    public WebElement textChanged;
 
-    public static final By BUTTON_CHANGE =
-            By.id("ru.netology.testing.uiautomator:id/buttonChange");
+    @AndroidFindBy(id = "ru.netology.testing.uiautomator:id/buttonChange")
+    public WebElement buttonChange;
 
-    public static final By BUTTON_ACTIVITY =
-            By.id("ru.netology.testing.uiautomator:id/buttonActivity");
+    @AndroidFindBy(id = "ru.netology.testing.uiautomator:id/buttonActivity")
+    public WebElement buttonActivity;
 
-    public static final By ACTIVITY_TEXT =
-            By.id("ru.netology.testing.uiautomator:id/text");
+    @AndroidFindBy(id = "ru.netology.testing.uiautomator:id/text")
+    public WebElement activityText;
 
+    public Locator(AppiumDriver driver) {
+        PageFactory.initElements(
+                new AppiumFieldDecorator(driver, Duration.ofSeconds(10)),
+                this
+        );
+    }
 }

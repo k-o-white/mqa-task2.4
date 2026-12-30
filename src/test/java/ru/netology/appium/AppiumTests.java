@@ -13,6 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class AppiumTests {
     private AppiumDriver driver;
+    private Locator locator;
 
     @BeforeEach
     public void createDriver() throws MalformedURLException {
@@ -30,18 +31,20 @@ public class AppiumTests {
 
     @Test
     public void testEmptyText() {
-        String textBefore = driver.findElement(Locator.TEXT_CHANGED).getText();
-        driver.findElement(Locator.INPUT).clear();
-        driver.findElement(Locator.BUTTON_CHANGE).click();
-        String textAfter = driver.findElement(Locator.TEXT_CHANGED).getText();
+        Locator locator = new Locator(driver);
+        String textBefore = locator.textChanged.getText();
+        locator.input.clear();
+        locator.buttonChange.click();
+        String textAfter = locator.textChanged.getText();
         assertEquals(textBefore, textAfter);
     }
 
     @Test
     public void testNewActivity() {
-        driver.findElement(Locator.INPUT).sendKeys("Netology");
-        driver.findElement(Locator.BUTTON_ACTIVITY).click();
-        String textAfter = driver.findElement(Locator.ACTIVITY_TEXT).getText();
+        Locator locator = new Locator(driver);
+        locator.input.sendKeys("Netology");
+        locator.buttonActivity.click();
+        String textAfter = locator.activityText.getText();
         assertEquals("Netology", textAfter);
     }
 
